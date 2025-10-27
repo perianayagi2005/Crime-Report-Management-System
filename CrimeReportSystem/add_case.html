@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Crime Data</title>
+    <style>
+        body { font-family: Arial; background: #ffffff; }
+        .container { width: 90%; margin: auto; padding: 20px; background: rgb(91, 186, 234); box-shadow: 0 0 10px gray; margin-top: 30px; border-radius: 10px; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 10px; margin-bottom: 20px; border-radius: 5px; }
+        h2 { color: #333; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add Case</h2>
+        <!-- enctype is required for photo upload -->
+        <form action="add_case.php" method="POST" enctype="multipart/form-data">
+
+            <!-- CASE DETAILS -->
+            <label>Case ID:</label>
+            <input type="text" name="case_id" placeholder="C001" required>
+
+            <label>Title:</label>
+            <input type="text" name="title" required>
+
+            <label>Description:</label>
+            <textarea name="description" required></textarea>
+
+            <label>Case Date:</label>
+            <input type="date" name="case_date" required>
+
+            <label>Status:</label>
+            <input type="text" name="status" required>
+
+            <!-- EVIDENCE DETAILS -->
+            <h2>Add Evidence</h2>
+            <label>Evidence ID:</label>
+            <input type="text" name="evidence_id" placeholder="E001" required>
+
+            <label>Type:</label>
+            <input type="text" name="evidence_type" required>
+
+            <label>Description:</label>
+            <textarea name="evidence_description" required></textarea>
+
+            <label>Collected Date:</label>
+            <input type="date" name="collected_date" required>
+
+            <label>Spot Photo:</label>
+            <input type="file" name="evidence_photo" accept="image/*">
+
+            <!-- SUSPECT DETAILS -->
+            <h2>Add Suspect</h2>
+            <label>Suspect ID:</label>
+            <input type="text" name="suspect_id" placeholder="S001" required>
+
+            <label>Name:</label>
+            <input type="text" name="suspect_name" required>
+
+            <label>Age:</label>
+            <input type="text" name="suspect_age" required>
+            <label for="suspect_gender">Gender:</label>
+            <select name="suspect_gender" id="suspect_gender" required>
+                <option value="">-- Select --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Status:</label>
+            <input type="text" name="suspect_status" required>
+
+            <button type="submit">Submit All</button>
+        </form>
+    </div>
+</body>
+</html>

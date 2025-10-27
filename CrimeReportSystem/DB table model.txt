@@ -1,0 +1,77 @@
+C001
+Robbery at market
+Stolen items from shop
+2025-06-10
+open
+
+C002
+House Break-in
+Entry through backdoor
+2025-06-12
+Investigation
+
+C003
+Car theft
+car stolen from parking lot
+2025-06-15
+close
+
+case_idPrimary	varchar(50)	utf8mb4_0900_ai_ci	No	None			
+title		varchar(50)	utf8mb4_0900_ai_ci	No	None			
+description	text		utf8mb4_0900_ai_ci	No				
+case_date	date					No	None			
+status		varchar(50)	utf8mb4_0900_ai_ci	No	None	
+
+
+E001
+C001
+CCTV Footage
+Footage from market camera
+2025-06-11
+
+E002
+C002
+Fingerprint
+Found on window
+2025-06-13
+
+E003
+C003
+Vehicle Key
+Dropped by suspect
+2025-06-15
+
+evidence_idPrimary varchar(50)	utf8mb4_0900_ai_ci		No	None			
+case_idPrimary	   varchar(50)	utf8mb4_0900_ai_ci		No	None			
+type	    	   varchar(50)	utf8mb4_0900_ai_ci		No	None			
+description		text	utf8mb4_0900_ai_ci		No				
+collected_date		date					No	None	
+
+S001
+C001
+Ravikumar
+30
+Male
+Under watch
+
+S002
+C002
+Surya
+32
+Male
+Investigation
+
+S003
+C003
+Anjali Verma
+26
+Female
+Caught
+
+
+suspect_idPrimary 	varchar(50)	utf8mb4_0900_ai_ci		No	None			
+case_idPrimary	  	varchar(50)	utf8mb4_0900_ai_ci		No	None			
+name			varchar(50)	utf8mb4_0900_ai_ci		No	None			
+age			int(11)						No	None			
+gender			varchar(50)	utf8mb4_0900_ai_ci		No	None			
+status			varchar(50)	utf8mb4_0900_ai_ci		No	None	

@@ -1,0 +1,58 @@
+CREATE TABLE cases (
+    case_id VARCHAR(50) PRIMARY KEY ,
+    title VARCHAR(100) NOT NULL,
+    description TEXT,
+    case_date DATE,
+    status VARCHAR(50)
+);
+
+
+INSERT INTO cases (case_id, title, description, case_date, status)
+VALUES ('C001','Robbery at market', 'Stolen items from shop', '2025-06-10', 'open');
+
+INSERT INTO cases (case_id, title, description, case_date, status)
+VALUES ('C002','House Break-in', 'Entry through backdoor', '2025-06-12', 'Investigation');
+
+INSERT INTO cases (case_id, title, description, case_date, status)
+VALUES ('C003','Car theft', 'car stolen from parking lot', '2025-06-15', 'close');
+
+
+
+CREATE TABLE evidence ( 
+evidence_id VARCHAR(50) PRIMARY KEY, 
+case_id VARCHAR(50), 
+type VARCHAR(100), 
+description TEXT, 
+collected_date DATE, 
+photo VARCHAR(255), -- ✅ added column for photo path 
+FOREIGN KEY (case_id) REFERENCES cases(case_id) 
+);
+
+INSERT INTO evidence (evidence_id, case_id, type, description, collected_date, photo)
+VALUES ('E001', 'C001', 'CCTV Footage', 'Footage from market camera', '2025-06-11','uploads/robbery at market');
+INSERT INTO evidence (evidence_id, case_id, type, description, collected_date, photo)
+VALUES ('E002', 'C002', 'Fingerprint', 'Found on window', '2025-06-13','uploads/house break-in');
+INSERT INTO evidence (evidence_id, case_id, type, description, collected_date, photo)
+VALUES ('E003', 'C003', 'CCTV Footage', 'Footage from parking camera', '2025-06-15','uploads/car theft');
+
+
+
+
+CREATE TABLE suspect (
+    suspect_id VARCHAR(50) PRIMARY KEY,
+    case_id VARCHAR(50),
+    name VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    status VARCHAR(50),
+    FOREIGN KEY (case_id) REFERENCES cases(case_id)
+);
+
+INSERT INTO suspect (suspect_id, case_id, name, age, gender, status)
+VALUES ('S001', 'C001', 'Ravikumar', 30, 'Male', 'Under watch');
+
+INSERT INTO suspect (suspect_id, case_id, name, age, gender, status)
+VALUES ('S002', 'C002', 'Surya', 32, 'Male', 'Investigation');
+
+INSERT INTO suspect (suspect_id, case_id, name, age, gender, status)
+VALUES ('S003', 'C003', 'Anjali Verma', 26, 'Female', 'Caught');

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Case Details</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f4f4; }
+        .container { width: 50%; margin: 50px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px gray; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background-color: #28a745; color: white; border: none; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>View Case Details</h2>
+        <form action="view_case.php" method="POST">
+            <label>Enter Case ID:</label>
+            <input type="text" name="case_id">
+
+            <label>Or Filter by Case Date:</label>
+            <input type="date" name="case_date">
+
+            <button type="submit">View Case</button>
+        </form>
+    </div>
+</body>
+</html>

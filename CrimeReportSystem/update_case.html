@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Case</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgb(91, 186, 234);
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 500px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .btn-update {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    .btn-update:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-cancel {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .btn-cancel:hover {
+      background-color: #565e64;
+    }
+
+    .dynamic-section {
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #e0f0ff;
+      border-radius: 6px;
+    }
+
+    .dynamic-section label {
+      margin-top: 5px;
+    }
+
+    .add-btn {
+      background-color: #28a745;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      border: none;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background-color: #218838;
+    }
+
+    .remove-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+
+    .remove-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Update Case Information</h2>
+
+    <form action="update_case.php" method="POST">
+      <label for="case_id">Case ID:</label>
+      <input type="text" name="case_id" id="case_id" required>
+
+      <label for="title">Case Title:</label>
+      <input type="text" name="title" id="title" required>
+
+      <label for="description">Description:</label>
+      <textarea name="description" id="description" required></textarea>
+
+      <label for="status">Status:</label>
+      <select name="status" id="status" required>
+        <option value="Open">Open</option>
+        <option value="Closed">Closed</option>
+        <option value="Under Investigation">Under Investigation</option>
+      </select>
+      <label for="case_date">Case Date:</label>
+      <input type="date" name="case_date" id="case_date" required>
+
+      <!-- Suspects Section -->
+      <div>
+        <label>Suspects:</label>
+        <div id="suspects-container"></div>
+        <button type="button" class="add-btn" onclick="addSuspect()">+ Add Suspect</button>
+      </div>
+
+      <!-- Evidence Section -->
+      <div>
+        <label>Evidence:</label>
+        <div id="evidence-container"></div>
+        <button type="button" class="add-btn" onclick="addEvidence()">+ Add Evidence</button>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-update">Update Case</button>
+        <button type="button" class="btn-cancel" onclick="window.location.href='view_cases.php'">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Function to add new suspect fields
+    function addSuspect(id='',name='', age='', gender='', status='') {
+      const container = document.getElementById('suspects-container');
+      const div = document.createElement('div');
+      div.className = 'dynamic-section';
+      div.innerHTML = `
+        <label>ID:</label>
+        <input type="text" name="suspect_id[]" required>
+        <label>Name:</label>
+        <input type="text" name="suspect_name[]" value="${name}" required>
+        <label>Age:</label>
+        <input type="text" name="suspect_age[]" value="${age}" required>
+        <label>Gender:</label>
+        <select name="suspect_gender[]" required>
+          <option value="Male" ${gender==='Male'?'selected':''}>Male</option>
+          <option value="Female" ${gender==='Female'?'selected':''}>Female</option>
+          <option value="Other" ${gender==='Other'?'selected':''}>Other</option>
+        </select>
+        <label>Status:</label>
+        <input type="text" name="suspect_status[]" value="${status}" required>
+        
+        <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+      `;
+      container.appendChild(div);
+    }
+
+    // Function to add new evidence fields
+    function addEvidence(id='',type='', description='', collected_date='') {
+      const container = document.getElementById('evidence-container');
+      const div = document.createElement('div');
+      div.className = 'dynamic-section';
+      div.innerHTML = `
+        <label>ID:</label>
+        <input type="text" name="evidence_id[]" value="${id}" required>
+        <label>Type:</label>
+        <input type="text" name="evidence_type[]" value="${type}" required>
+        <label>Description:</label>
+        <input type="text" name="evidence_description[]" value="${description}">
+        <label>Collected Date:</label>
+        <input type="date" name="evidence_date[]" value="${collected_date}" required>
+        <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+      `;
+      container.appendChild(div);
+    }
+
+    // Fill form fields from URL params if needed
+    const urlParams = new URLSearchParams(window.location.search);
+    document.getElementById("case_id").value = urlParams.get("case_id") || "";
+    document.getElementById("title").value = decodeURIComponent(urlParams.get("title") || "");
+    document.getElementById("description").value = decodeURIComponent(urlParams.get("description") || "");
+    document.getElementById("case_date").value = urlParams.get("case_date") || "";
+    document.getElementById("status").value = urlParams.get("status") || "Open";
+
+    // Example: Pre-fill one suspect or evidence if URL params exist (optional)
+   if(urlParams.get("suspect_id")) {
+      addSuspect(
+        urlParams.get("suspect_id"),
+        decodeURIComponent(urlParams.get("suspect_name")),
+        urlParams.get("suspect_age"),
+        urlParams.get("suspect_gender"),
+        decodeURIComponent(urlParams.get("suspect_status"))
+      );
+    }
+    
+
+    if(urlParams.get("evidence_id")) {
+      addEvidence(
+        urlParams.get("evidence_id"),
+        decodeURIComponent(urlParams.get("evidence_type")),
+        decodeURIComponent(urlParams.get("evidence_description")),
+        urlParams.get("evidence_date")
+      );
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crime Report Management Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Report Login</h2>
+
+    <!-- No action or method: we'll handle login with JS -->
+    <form onsubmit="return login()">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit">Login</button>
+      <p id="error" style="color:red;"></p>
+    </form>
+  </div>
+
+  <script>
+    function login() {
+      const validUsername = "admin";
+      const validPassword = "1234";
+      
+      
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      if (username === validUsername && password === validPassword) {
+        // Redirect to homepage.html inside same folder
+        window.location.href = "homepage.html";
+      } else {
+        document.getElementById("error").textContent = "Invalid username or password!";
+      }
+
+      // Prevent form from submitting
+      return false;
+    }
+  </script>
+</body>
+</html>

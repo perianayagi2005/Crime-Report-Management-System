@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRIME REPORT</title>
+  <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>CRIME REPORT</h2>
+    
+    <form id="caseLoginForm" onsubmit="return false;">
+      <label for="caseId">Case ID</label>
+      <input type="text" id="caseId" required>
+
+      <label for="caseTitle">Case Title</label>
+      <input type="text" id="caseTitle" required>
+
+      <div class="button-group">
+        <button type="button" onclick="goToViewCase()">View</button>
+        <button type="button" onclick="goToUpdateCase()">Update</button>
+        <button type="button" onclick="goToAddCase()">Add</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function goToAddCase() {
+      const caseId = document.getElementById("caseId").value;
+      const title = document.getElementById("caseTitle").value;
+
+      if (caseId && title) {
+        window.location.href = `add_case.html?case_id=${encodeURIComponent(caseId)}&title=${encodeURIComponent(title)}`;
+      } else {
+        alert("Please enter both Case ID and Title.");
+      }
+    }
+
+    function goToViewCase() {
+      const caseId = document.getElementById("caseId").value;
+      const title = document.getElementById("caseTitle").value;
+
+      if (caseId && title) {
+        window.location.href = `view_case.html?case_id=${encodeURIComponent(caseId)}&title=${encodeURIComponent(title)}`;
+      } else {
+        alert("Please enter both Case ID and Title.");
+      }
+    }
+
+    function goToUpdateCase() {
+      const caseId = document.getElementById("caseId").value;
+      const title = document.getElementById("caseTitle").value;
+
+      if (caseId && title) {
+        window.location.href = `update_case.html?case_id=${encodeURIComponent(caseId)}&title=${encodeURIComponent(title)}`;
+      } else {
+        alert("Please enter both Case ID and Title.");
+      }
+    }
+  </script>
+</body>
+</html>
